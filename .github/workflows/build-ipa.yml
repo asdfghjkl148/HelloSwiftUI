@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
@@ -40,10 +43,18 @@ jobs:
           APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/HelloSwiftUI.app"
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
-          zip -r HelloSwiftUI-unsigned.ipa Payload
+  zip -r HelloSwiftUI-unsigned.ipa Payload
 
-      - name: Upload IPA
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: HelloSwiftUI-unsigned
           path: HelloSwiftUI-unsigned.ipa
+
+      - name: Attach IPA to public Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          release_name: Latest unsigned build
+  make_latest: true
+          files: HelloSwiftUI-unsigned.ipa
