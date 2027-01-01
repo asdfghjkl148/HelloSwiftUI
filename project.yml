@@ -1,0 +1,18 @@
+name: HelloSwiftUI
+options:
+  bundleIdPrefix: com.asdfghjkl148
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  HelloSwiftUI:
+    type: application
+    platform: iOS
+    sources:
+      - path: HelloSwiftUI
+    info:
+      path: HelloSwiftUI/Info.plist
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.asdfghjkl148.HelloSwiftUI
+      TARGETED_DEVICE_FAMILY: "1,2"
+      CODE_SIGN_STYLE: Automatic
+      INFOPLIST_FILE: HelloSwiftUI/Info.plist
