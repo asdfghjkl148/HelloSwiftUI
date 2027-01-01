@@ -41,9 +41,9 @@ jobs:
       - name: Package IPA
         run: |
           APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/HelloSwiftUI.app"
-          mkdir -p Payload
+          mkdir - Payload
           cp -R "$APP_PATH" Payload/
-  zip -r HelloSwiftUI-unsigned.ipa Payload
+          zip -r HelloSwiftUI-unsigned.ipa Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
@@ -56,5 +56,5 @@ jobs:
         with:
           tag_name: latest
           release_name: Latest unsigned build
-  make_latest: true
+          make_latest: true
           files: HelloSwiftUI-unsigned.ipa
