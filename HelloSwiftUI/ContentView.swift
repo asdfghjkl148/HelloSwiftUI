@@ -2,7 +2,12 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, World!")
-            .padding()
+        ZStack {
+            Color.white
+                .ignoresSafeArea()
+
+            Text("Hello, World!")
+                .padding()
+        }
     }
 }
